@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h1>Danh sách nhân viên</h1>
+
+<a href="/employees/create">Thêm mới</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Status</th>
+        <th>Department</th>
+        <th>Avatar</th>
+    </tr>
+
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.age}"></td>
+        <td th:text="${emp.status}"></td>
+        <td th:text="${emp.department.name}"></td>
+
+        <td>
+            <img th:src="${emp.avatar}" width="100">
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
